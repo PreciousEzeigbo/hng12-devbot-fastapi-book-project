@@ -4,6 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from api.router import api_router
 from core.config import settings
 
+import utils.transport
+import utils.session
 app = FastAPI()
 
 app.add_middleware(
@@ -21,7 +23,3 @@ app.include_router(api_router, prefix=settings.API_PREFIX)
 async def health_check():
     """Checks if server is active."""
     return {"status": "active"}
-
-@app.get("/stage2")
-async def stage2():
-    return {"message": "welcome to stage 2"}
